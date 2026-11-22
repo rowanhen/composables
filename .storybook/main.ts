@@ -16,11 +16,12 @@ const config: StorybookConfig = {
 			base: './',
 			plugins: [tailwindcss()],
 			resolve: {
-				alias: {
-					'@/lib': resolvePath('../src/lib'),
-					'@/hooks': resolvePath('../src/hooks'),
-					'@': resolvePath('../showcase/src'),
-				},
+				alias: [
+					{ find: /^@leitware\/composables$/, replacement: resolvePath('../src/index.ts') },
+					{ find: '@/lib', replacement: resolvePath('../src/lib') },
+					{ find: '@/hooks', replacement: resolvePath('../src/hooks') },
+					{ find: '@', replacement: resolvePath('../showcase/src') },
+				],
 			},
 		})
 	},

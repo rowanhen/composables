@@ -38,7 +38,16 @@ function withClass<S>(
 }
 
 export * from '@ui-sdk/react/menu'
-export * from '@ui-sdk/react/menubar'
+export { createMenubarController } from '@ui-sdk/react/menubar'
+export type {
+	MenubarApi,
+	MenubarController,
+	MenubarMember,
+	MenubarOptions,
+	MenubarOrientation,
+	MenubarPrimitive,
+	MenubarState,
+} from '@ui-sdk/react/menubar'
 
 /* Unfold + Cascade + Glide, shared by the content and its submenus. The cascade runs on the
    direct children (rows, groups, separators), never on a nested submenu. */

@@ -9,6 +9,8 @@ on:
       - bun.lock
       - src/**
       - scripts/**
+      - vite.package.config.ts
+      - rollup.config.mjs
       - .github/workflows/release.yml
 
 permissions:

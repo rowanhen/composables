@@ -1,6 +1,6 @@
 {
 	"name": "@leitware/composables",
-	"version": "0.1.1",
+	"version": "6.0.0",
 	"type": "module",
 	"repository": {
 		"type": "git",
@@ -11,15 +11,17 @@
 	},
 	"files": [
 		"dist",
-		"src",
-		"!src/**/*.stories.tsx",
-		"!src/_storybook"
+		"src/styles/composable.css",
+		"src/styles/tailwind.css"
 	],
 	"imports": {
 		"#styles/*": "./src/styles/*"
 	},
 	"exports": {
-		".": "./src/index.ts",
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
 		"./eslint-plugin": "./dist/eslint-plugin.mjs",
 		"./styles.css": "./dist/styles.css",
 		"./tailwind.css": "./dist/tailwind.css",
@@ -35,12 +37,13 @@
 		"hooks:install": "git config core.hooksPath .githooks",
 		"build:css": "bun scripts/build-css.ts",
 		"build:lint": "bun build src/lint/index.ts --target=node --outfile=dist/eslint-plugin.mjs",
-		"prepack": "bun run build:css && bun run build:lint",
+		"prepack": "bun run build:components && bun run build:css && bun run build:lint",
 		"test": "bun test",
 		"test:tokens": "bun scripts/check-token-system.ts",
 		"test:css": "bun scripts/test-downstream-css.ts",
 		"deploy:showcase": "./scripts/deploy-showcase.sh",
-		"build:storybook": "storybook build -o showcase/dist && bun scripts/prepare-storybook.ts"
+		"build:storybook": "storybook build -o showcase/dist && bun scripts/prepare-storybook.ts",
+		"build:components": "vite build --config vite.package.config.ts && rollup --config"
 	},
 	"dependencies": {
 		"clsx": "^2.1.1",
@@ -124,6 +127,8 @@
 		"oxlint": "^1.72.0",
 		"react": "^19.2.7",
 		"react-dom": "^19.2.7",
+		"rollup": "^4.68.8",
+		"rollup-plugin-dts": "^6.5.1",
 		"shadcn": "^4.13.0",
 		"storybook": "^10.6.2",
 		"tailwindcss": "^4.3.2",
