@@ -110,9 +110,9 @@ function DrawerContent({
 					'dark:shadow-[0_0_0_1px_rgb(255_255_255/0.08),0_-8px_32px_-8px_rgb(0_0_0/0.7)]',
 					/* Bottom and top: a centred sheet, rounded on its free edge. A strip below the edge
              covers the gap when it is pulled past its rest. */
-					'data-[side=bottom]:mx-auto data-[side=bottom]:max-h-[calc(100dvh-48px)] data-[side=bottom]:w-full data-[side=bottom]:max-w-[var(--drawer-width,480px)] data-[side=bottom]:rounded-t-[var(--drawer-radius,var(--overlay-radius,var(--radius-3xl)))] data-[side=bottom]:pb-[max(20px,env(safe-area-inset-bottom))]',
+					'data-[side=bottom]:[--drawer-section-inset:0px] data-[side=bottom]:px-5 data-[side=bottom]:pt-5 data-[side=bottom]:mx-auto data-[side=bottom]:max-h-[calc(100dvh-48px)] data-[side=bottom]:w-full data-[side=bottom]:max-w-[var(--drawer-width,480px)] data-[side=bottom]:rounded-t-[var(--drawer-radius,var(--overlay-radius,var(--radius-3xl)))] data-[side=bottom]:pb-[max(20px,env(safe-area-inset-bottom))]',
 					'data-[side=bottom]:after:absolute data-[side=bottom]:after:inset-x-0 data-[side=bottom]:after:top-full data-[side=bottom]:after:h-24 data-[side=bottom]:after:bg-[var(--drawer-face,var(--overlay-face,var(--popover)))]',
-					'data-[side=top]:mx-auto data-[side=top]:max-h-[calc(100dvh-48px)] data-[side=top]:w-full data-[side=top]:max-w-[var(--drawer-width,480px)] data-[side=top]:rounded-b-[var(--drawer-radius,var(--overlay-radius,var(--radius-3xl)))]',
+					'data-[side=top]:[--drawer-section-inset:0px] data-[side=top]:p-5 data-[side=top]:pt-[max(20px,env(safe-area-inset-top))] data-[side=top]:mx-auto data-[side=top]:max-h-[calc(100dvh-48px)] data-[side=top]:w-full data-[side=top]:max-w-[var(--drawer-width,480px)] data-[side=top]:rounded-b-[var(--drawer-radius,var(--overlay-radius,var(--radius-3xl)))]',
 					'data-[side=left]:h-full data-[side=left]:w-[min(var(--drawer-width,380px),calc(100vw-48px))] data-[side=left]:rounded-r-[var(--drawer-radius,var(--overlay-radius,var(--radius-3xl)))]',
 					'data-[side=right]:h-full data-[side=right]:w-[min(var(--drawer-width,380px),calc(100vw-48px))] data-[side=right]:rounded-l-[var(--drawer-radius,var(--overlay-radius,var(--radius-3xl)))]',
 					/* A sheet opened from this one rises over it: this one steps back. */
@@ -162,7 +162,7 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<'div'>) {
 	return (
 		<div
 			data-slot="drawer-header"
-			className={cn('flex flex-col gap-1 px-5 pt-3', className)}
+			className={cn('flex flex-col gap-1 px-[var(--drawer-section-inset,1.25rem)] pt-3', className)}
 			{...props}
 		/>
 	)
@@ -172,7 +172,10 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<'div'>) {
 	return (
 		<div
 			data-slot="drawer-footer"
-			className={cn('mt-auto flex flex-col gap-[var(--drawer-gap,0.5rem)] px-5 pt-4', className)}
+			className={cn(
+				'mt-auto flex flex-col gap-[var(--drawer-gap,0.5rem)] px-[var(--drawer-section-inset,1.25rem)] pt-4',
+				className,
+			)}
 			{...props}
 		/>
 	)

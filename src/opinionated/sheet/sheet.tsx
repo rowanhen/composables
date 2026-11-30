@@ -47,7 +47,11 @@ export function Sheet({
 					<DrawerTitle>{title}</DrawerTitle>
 					{description && <DrawerDescription>{description}</DrawerDescription>}
 				</DrawerHeader>
-				{children && <div className="min-h-0 overflow-auto px-5 py-3">{children}</div>}
+				{children && (
+					<div className="min-h-0 overflow-auto px-[var(--drawer-section-inset,1.25rem)] py-3">
+						{children}
+					</div>
+				)}
 				{(footer || showCloseButton) && (
 					<DrawerFooter>
 						{footer}
