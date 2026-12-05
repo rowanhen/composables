@@ -23,9 +23,6 @@ fi
 # --- Require CF credentials ---
 if [[ -z "${CLOUDFLARE_ACCOUNT_ID:-}" || -z "${CLOUDFLARE_API_TOKEN:-}" ]]; then
   echo "Error: CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN must be set"
-  echo "You can source them from cf-infra:"
-  echo '  export CLOUDFLARE_ACCOUNT_ID=$(npx @dotenvx/dotenvx get TF_VAR_cloudflare_account_id -f ../cf-infra/.env.local)'
-  echo '  export CLOUDFLARE_API_TOKEN=$(npx @dotenvx/dotenvx get TF_VAR_cloudflare_api_token -f ../cf-infra/.env.local)'
   exit 1
 fi
 

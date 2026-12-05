@@ -41,3 +41,7 @@ The component gallery uses Storybook with React and Vite. Each component has a f
 The build and deploy workflows call `bun run build:storybook` directly.
 
 The gallery's only public deployment is `https://composables.leitware.com`, hosted by the `composables-showcase` Cloudflare Pages project. Keep this project and its custom domain. GitHub Pages is disabled; the Cloudflare Bulk Redirect list `composables_canonical_domain` redirects Pages aliases (including deployment subdomains) to the custom domain. `scripts/prepare-storybook.ts` versions stable runtime script URLs and writes cache headers after the static build.
+
+## Terraform
+
+Project infrastructure and state instructions live in [infra/cloud](infra/cloud/README.md).
